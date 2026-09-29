@@ -40,11 +40,9 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*' list-colors 'di=34'
 
 # - - - keybinds - - -
-#bindkey '^[q' toggle_tmux
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
-bindkey '^H' backward-kill-word
 bindkey '^[^?' backward-kill-word
 bindkey '^A' prefix
-
+bindkey '^Y' prefix
 source ~/.zsh/init.zsh

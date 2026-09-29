@@ -45,21 +45,22 @@ prefix() {
     read -k 1 key
 
     case "$key" in
-        0 || a )
+        a)
             BUFFER='tmux new-session -A -s session_00'
             ;;
-        #1)
-        #    BUFFER='tmux new-session -A -s session_01'
-        #    ;;
-        #2)
-        #    BUFFER='tmux new-session -A -s session_02'
-        #    ;;
-        #3)
-        #    BUFFER='tmux new-session -A -s session_03'
-        #    ;;
-        #4)
-        #    BUFFER='tmux new-session -A -s session_04'
-        #    ;;
+        c)
+            echo -n "goodbye :3"
+            exit
+            ;;
+        b)
+            BUFFER='btop'
+            ;;
+        e)
+            BUFFER='nvim'
+            ;;
+        u)
+            BUFFER='~/Scripts/update.sh'
+            ;;
         *)
             echo -n "no such bind"
             ;;

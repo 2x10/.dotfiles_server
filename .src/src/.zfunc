@@ -61,6 +61,10 @@ prefix() {
         u)
             BUFFER='~/Scripts/update.sh'
             ;;
+        r)
+            echo -n "reloading configuration. . .\n $ "
+            BUFFER='source ~/.zshrc'
+            ;;
         *)
             echo -n "no such bind"
             ;;

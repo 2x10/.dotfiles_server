@@ -10,10 +10,11 @@
 format='true'
 colors='true'
 
-tty_symbol="$"
-tty_at="@"
+root_symbol="#"
+tty_usr_symbol="$"
+term_usr_symbol='󰏩'
 
-term_symbol='󰏩'
+tty_at="@"
 term_at='@'
 
 tty_root_c1='%F{8}'
@@ -43,7 +44,7 @@ source ~/.zsh/config.zsh
 
 if [[ "$format" == 'true' ]]; then
     if [[ "$colors" == 'true' ]]; then
-        if [[ "$TERM" == "linux" ]]; then
+        if [[ "$(tty)" == /dev/tty* ]]; then
             if [[ "$(id -u)" == "0" ]]; then
                 c1=$tty_root_c1
                 c2=$tty_root_c2
@@ -52,9 +53,6 @@ if [[ "$format" == 'true' ]]; then
                 c2=$tty_usr_c2
             fi
 
-            symbol=$tty_symbol
-            at=$tty_at
-            
             ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=4,bold'
         else
             if [[ "$(id -u)" == "0" ]]; then
@@ -65,12 +63,21 @@ if [[ "$format" == 'true' ]]; then
                 c2=$term_usr_c2
             fi
 
-            symbol=$term_symbol
-            at=$term_at
-        
             ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
         fi
     fi
+    if [[ "$(id -u)" == "0" ]]; then
+        symbol=$root_symbol
+        echo penis
+    else
+        if [[ "$(tty)" == /dev/tty* ]]; then
+            symbol=$tty_usr_symbol
+        else
+            symbol=$term_usr_symbol
+        fi
+    fi
+
+
     precmd() {
         PS1="${c1}╔[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] ${n}╙ %f${symbol}${s}"
     }

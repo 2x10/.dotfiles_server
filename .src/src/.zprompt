@@ -14,7 +14,7 @@ root_symbol="#"
 tty_usr_symbol="$"
 term_usr_symbol='󰏩'
 
-tty_at="@"
+tty_at='@'
 term_at='@'
 
 tty_root_c1='%F{8}'
@@ -88,7 +88,7 @@ if [[ "$format" == 'true' ]]; then
             symbol=$term_usr_symbol
         fi
 
-        at=$usr_at
+        at=$term_at
 
         precmd() {
             PS1="${c1}╔[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] ${n}╙ %f${symbol}${s}"

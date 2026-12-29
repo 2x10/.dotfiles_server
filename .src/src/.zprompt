@@ -68,7 +68,6 @@ if [[ "$format" == 'true' ]]; then
     fi
     if [[ "$(id -u)" == "0" ]]; then
         symbol=$root_symbol
-        echo penis
     else
         if [[ "$(tty)" == /dev/tty* ]]; then
             symbol=$tty_usr_symbol

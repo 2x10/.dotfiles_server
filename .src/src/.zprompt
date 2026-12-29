@@ -66,20 +66,32 @@ if [[ "$format" == 'true' ]]; then
             ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
         fi
     fi
-    if [[ "$(id -u)" == "0" ]]; then
-        symbol=$root_symbol
-    else
-        if [[ "$(tty)" == /dev/tty* ]]; then
+
+    if [[ "$(tty)" == /dev/tty* ]]; then
+        if [[ "$(id -u)" == "0" ]]; then
+            symbol=$root_symbol
+        else
             symbol=$tty_usr_symbol
+        fi
+
+        at=$tty_at
+
+        precmd() {
+            PS1="${c1}╔[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] ${n}╙ %f${symbol}${s}"
+        }
+    else
+        if [[ "$(id -u)" == "0" ]]; then
+            symbol=$root_symbol
         else
             symbol=$term_usr_symbol
         fi
+
+        at=$usr_at
+
+        precmd() {
+            PS1="${c1}[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] %f${symbol}${s}"
+        }
     fi
-
-
-    precmd() {
-        PS1="${c1}╔[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] ${n}╙ %f${symbol}${s}"
-    }
 fi
 
 

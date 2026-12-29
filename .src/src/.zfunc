@@ -8,12 +8,7 @@
 format_git_branch() {
     local BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
     if [[ -n ${BRANCH} ]] ; then
-	    if [[ "$TERM" == "linux" ]]; then
-	    	echo "${col1}[${col2}${BRANCH}${col1}]"
-
-	    else
-	    	echo "${col1}[${col2}${BRANCH}${col1}]"
-	    fi
+	    echo "${c1}[${c2}${BRANCH}${c1}] " 
     fi
 }
 
@@ -72,6 +67,18 @@ prefix() {
     zle accept-line
 }
 
+wgqu() {
+    wg-quick up "${1%.conf}"
+}
+
+wgqd() {
+    wg-quick down "${1%.conf}"
+}
+
+_wgq() {
+    _files -W /etc/wireguard
+}
+
 get_time() {
 	echo "$(date '+%H:%M')"
 }
@@ -89,7 +96,7 @@ _log() {
 }
 
 log_err() {
-	sudo dmesg | grep -E 'volt|throt|power|err'
+	dmesg | grep -E 'volt|throt|power|err'
 }
 
 temp() {
@@ -101,8 +108,8 @@ temp() {
     done
 }
 
-
-
 compdef _log log
+compdef _wgq wgqu
+compdef _wgq wgqd
 zle -N toggle_tmux
 zle -N prefix

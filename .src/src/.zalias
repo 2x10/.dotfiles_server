@@ -25,6 +25,10 @@ alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 
+#alias wgqu="wgc"
+#alias wgqu="wgq"
+#alias wgqu="wgu"
+
 alias q='exit'
 alias :q="exit"
 alias quit='exit'

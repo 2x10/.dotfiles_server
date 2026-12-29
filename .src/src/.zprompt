@@ -4,61 +4,76 @@
 # ~/.zprompt
 #
 
-source ~/.zfunc
+# default settings
+# c1 is the outer part (brackets) and c2 is the inner part (text)
 
-# usr
-nocol='false'
-swag='true'
+format='true'
+colors='true'
 
-symbol=''
-at=''
-col1=''
-col2=''
-PS1=''
+tty_symbol="$"
+tty_at="@"
+
+term_symbol='󰏩'
+term_at='@'
+
+tty_root_c1='%F{8}'
+tty_root_c2='%F{8}'
+
+tty_usr_c1='%F{8}'
+tty_usr_c2='%F{5}'
+
+term_root_c1='%F{238}'
+term_root_c2='%F{124}'
+
+term_usr_c1='%F{237}'
+term_usr_c2='%F{141}'
+
+dosprompt="Z:$(pwd)/> "
+
+PS1="%f%n@%m %~ $ "
+symbol="$"
+c1=$tty_root_c1
+c2=$tty_root_c2
+at="@"
 n=$'\n'
 s=$' '
 
-if [[  "$swag" == 'true' ]]; then
-    symbol='󰏩'
-    at='@'
-else
-    symbol='$'
-    at='@'
-fi
+source ~/.zfunc
+source ~/.zsh/config.zsh
 
+if [[ "$format" == 'true' ]]; then
+    if [[ "$colors" == 'true' ]]; then
+        if [[ "$TERM" == "linux" ]]; then
+            if [[ "$(id -u)" == "0" ]]; then
+                c1=$tty_root_c1
+                c2=$tty_root_c2
+            else
+                c1=$tty_usr_c1
+                c2=$tty_usr_c2
+            fi
 
-PS1="%f%n@%m %~ $ "
-if [[ "$nocol" == 'false' ]]; then
-    if [[ "$TERM" == "linux" ]]; then
-        if [[ "$(id -u)" == "0" ]]; then
-            col1='%F{8}'
-            col2='%F{1}'
+            symbol=$tty_symbol
+            at=$tty_at
+            
+            ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=4,bold'
         else
-            col1='%F{8}'
-            col2='%F{5}'
-        fi
-   
-        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=4,bold'
-        precmd() {
-            PS1="${col1}[%n${col2}@%m${col1}] [${col2}%~${col1}] %f$ "
-        }
-    else
-        if [[ "$(id -u)" == "0" ]]; then
-            col1='%F{238}'
-            col2='%F{124}'
-        else
-            col1='%F{237}'
-            col2='%F{141}'
-        fi
-    
-        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+            if [[ "$(id -u)" == "0" ]]; then
+                c1=$term_root_c1
+                c2=$term_root_c2
+            else
+                c1=$term_usr_c1
+                c2=$term_usr_c2
+            fi
+
+            symbol=$term_symbol
+            at=$term_at
         
-        precmd() {
-            PS1="${col1}╔[%n${col2}${at}%m${col1}] [${col2}%~${col1}] $(format_git_branch)${n}╙ %f${symbol} "
-        }
+            ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+        fi
     fi
-else
-    col1='%F{8}'
-    col2='%F{8}'
+    precmd() {
+        PS1="${c1}╔[%n${c2}${at}%m${c1}] [${c2}%~${c1}] $(format_git_branch)${c1}[${c2}$(get_time)${c1}] ${n}╙ %f${symbol}${s}"
+    }
 fi
+
 

@@ -9,8 +9,8 @@ autoload -Uz compinit && compinit
 autoload -Uz select-word-style && select-word-style d
 autoload -U colors && colors
 
-source ~/.zalias
 source ~/.zfunc
+source ~/.zalias
 source ~/.zprompt
 source ~/.zshenv
 
